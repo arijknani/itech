@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trouve des idées de recettes simples pour le quotidien, du plat express au dessert maison.">
+  <meta name="theme-color" content="#fffcf6">
+  <title>Flou — Les recettes du quotidien</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="recettes.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="accueil">
+  <a class="skip-link" href="#recettes">Aller aux recettes</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Flou, accueil" data-go="home">
+        <span class="brand-icon" aria-hidden="true">✿</span><span>flou<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#accueil" data-go="home">Accueil</a>
+        <a href="#recettes" data-go="recipes">Les recettes</a>
+      </nav>
+      <a class="favorites-link" href="#favoris" data-go="favorites"><span aria-hidden="true">♡</span> <span>Mes favoris</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span aria-hidden="true">✳</span> À table !</p>
+        <h1 id="hero-title">Ce soir,<br><em>on se régale.</em></h1>
+        <p class="hero-description">Des recettes simples, du goût et de bonnes idées pour tous les jours.</p>
+        <a class="primary-button" href="#recettes" data-go="recipes">Explorer les recettes</a>
+      </div>
+      <button class="hero-photo" type="button" data-recipe="gnocchis" aria-label="Voir la recette des gnocchis poêlés, tomates et burrata">
+        <img src="assets/gnocchis.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+        <span class="hero-caption">
+          <span class="caption-icon" aria-hidden="true">✿</span>
+          <span><small>La recette du moment</small><strong>Gnocchis, tomates et burrata</strong></span>
+        </span>
+      </button>
+    </section>
+
+    <section class="catalog" id="recettes" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title" tabindex="-1">Qu’est-ce qu’on mange ?</h2>
+        <label class="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="sr-only">Rechercher une recette ou un ingrédient</span>
+          <input id="search" type="search" placeholder="Un plat, un ingrédient…" autocomplete="off">
+        </label>
+      </div>
+      <div class="catalog-controls">
+        <div class="filters" role="group" aria-label="Filtrer les recettes">
+          <button type="button" data-category="all" aria-pressed="true">Toutes</button>
+          <button type="button" data-category="quick" aria-pressed="false">Express</button>
+          <button type="button" data-category="vegetarian" aria-pressed="false">Plats végé</button>
+          <button type="button" data-category="dessert" aria-pressed="false">Desserts</button>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <div id="recipe-grid" class="recipe-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <h3 id="empty-title"></h3>
+        <p id="empty-description"></p>
+        <button id="empty-action" class="primary-button" type="button"></button>
+      </div>
+      <noscript><p>Active JavaScript dans ton navigateur pour afficher le carnet de recettes.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#accueil" aria-label="Flou, retour en haut" data-go="home">
+        <span class="brand-icon" aria-hidden="true">✿</span><span>flou<span class="brand-dot">.</span></span>
+      </a>
+      <a href="#recettes" data-go="recipes">Toutes les recettes</a>
+    </div>
+  </footer>
+
+  <dialog id="recipe-dialog" aria-labelledby="detail-title">
+    <div class="detail-banner">
+      <div id="detail-photo" class="recipe-photo" aria-hidden="true"></div>
+      <button id="close-dialog" class="icon-button close-button" type="button" aria-label="Fermer la recette" autofocus>×</button>
+    </div>
+    <div class="detail-content">
+      <div class="detail-heading">
+        <div>
+          <p id="detail-meta" class="detail-meta"></p>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button id="detail-favorite" class="icon-button favorite-button" type="button" aria-label="Ajouter aux favoris" aria-pressed="false"></button>
+      </div>
+      <p id="detail-description"></p>
+      <div class="detail-columns">
+        <section aria-labelledby="ingredients-title">
+          <h3 id="ingredients-title">Ingrédients</h3>
+          <div class="portion-control" role="group" aria-label="Nombre de portions">
+            <button id="less-portions" class="icon-button" type="button" aria-label="Réduire le nombre de portions">−</button>
+            <output id="portions" aria-live="polite"></output>
+            <button id="more-portions" class="icon-button" type="button" aria-label="Augmenter le nombre de portions">+</button>
+          </div>
+          <ul id="ingredient-list" class="ingredient-list"></ul>
+        </section>
+        <section aria-labelledby="steps-title">
+          <h3 id="steps-title">Préparation</h3>
+          <ol id="step-list" class="step-list"></ol>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

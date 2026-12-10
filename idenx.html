@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ec">
+  <meta name="description" content="Six recettes pour étudiants, prêtes en 15 minutes maximum et à moins de 5 € par portion.">
+  <title>Bouchée minute — Recettes étudiantes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #fff8ec;
+      --card: #fffdf8;
+      --ink: #392218;
+      --muted: #715344;
+      --orange: #a63c17;
+      --dark-orange: #7d280b;
+      --line: #ead4bf;
+      --display: Georgia, 'Times New Roman', serif;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--dark-orange); outline-offset: 4px; }
+    .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; min-height: 4.25rem; padding-block: .6rem; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: bold clamp(1.05rem, 3vw, 1.38rem)/1.15 var(--display); }
+    .brand-icon { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; background: #ffddbc; font: 1.16rem/1 system-ui, sans-serif; }
+    .header nav a { display: inline-block; padding-block: .55rem; color: var(--orange); font-size: .92rem; font-weight: 750; text-decoration: none; }
+    .header nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+    .hero { display: grid; grid-template-columns: 1.16fr 1fr; overflow: hidden; min-height: 24rem; margin-block: 1.75rem 3.25rem; border: 1px solid #efd0ab; border-radius: 1.55rem; background: #ffead0; }
+    .hero-copy { align-self: center; padding: 2.5rem clamp(1.5rem, 4.5vw, 4.25rem); }
+    .hero h1 { margin: 0; font: bold clamp(3rem, 6vw, 5.85rem)/.99 var(--display); letter-spacing: -.075em; }
+    .hero h1 em { color: var(--orange); white-space: nowrap; }
+    .hero p { max-width: 24rem; margin: 1.25rem 0 1.45rem; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.15rem); }
+    .action { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: .6rem 1.1rem; border-radius: 99px; background: var(--orange); color: #fff; font-weight: 750; text-decoration: none; }
+    .action:hover, .action:focus-visible { background: var(--dark-orange); }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      min-width: 0;
+      background: repeating-linear-gradient(123deg, #0000 0 1.4rem, #fff5 1.4rem 1.75rem), linear-gradient(150deg, #ffc071, #f69458 66%, #f27b42);
+    }
+    .hero-art::before { content: ''; position: absolute; z-index: -1; width: min(78%, 22rem); aspect-ratio: 1; border: 2px dashed #fff3deaa; border-radius: 50%; }
+    .plate {
+      display: grid;
+      place-items: center;
+      width: min(63%, 17.75rem);
+      aspect-ratio: 1;
+      border: .6rem solid #fff9ee;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffaf1 0 55%, #f5d6b1 56%, #f9e3ca 57% 63%, #fff8ea 64%);
+      box-shadow: .45rem .8rem 1.4rem #81360f38, inset 0 0 0 1px #eecfa8;
+      font: clamp(3.75rem, 9.5vw, 8rem)/1 system-ui, sans-serif;
+    }
+    .plate span { transform: rotate(-12deg); }
+
+    .recipes { scroll-margin-block-start: 1.1rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1.15rem; }
+    .section-heading h2 { margin: 0; font: bold clamp(2.15rem, 4vw, 3.35rem)/1.05 var(--display); letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .recipe-grid { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .recipe { min-width: 0; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--card); }
+    .recipe-art {
+      display: grid;
+      place-items: center;
+      min-height: 7rem;
+      margin: .55rem;
+      border-radius: .7rem;
+      background: radial-gradient(circle at center, #fff9eead 0 2.55rem, #fff0 2.6rem), var(--tint, #ffe2cc);
+      font: 3.3rem/1 system-ui, sans-serif;
+    }
+    .recipe:nth-child(3n + 2) { --tint: #ffebbe; }
+    .recipe:nth-child(3n) { --tint: #ffd9bf; }
+    .recipe-body { padding: .5rem 1rem 1rem; }
+    .recipe h3 { margin: 0 0 .58rem; font: bold clamp(1.24rem, 2.1vw, 1.55rem)/1.2 var(--display); letter-spacing: -.035em; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .85rem; }
+    .meta span { padding: .22rem .55rem; border: 1px solid #f1dbc4; border-radius: 99px; background: #fff5e6; color: var(--muted); font-size: .9rem; font-weight: 650; white-space: nowrap; }
+    .meta .price { color: var(--dark-orange); }
+
+    details summary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.75rem; padding: .42rem .82rem; border: 1px solid #dda57e; border-radius: .65rem; color: var(--dark-orange); cursor: pointer; font-weight: 750; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary:hover, details[open] summary { background: #fff0dc; }
+    summary::after { content: ''; width: .45rem; height: .45rem; margin-top: -.25rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    details[open] summary::after { margin-top: .25rem; transform: rotate(225deg); }
+    .close-label, details[open] .open-label { display: none; }
+    details[open] .close-label { display: inline; }
+    .instructions { margin-top: .9rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+    .instructions h4 { margin: .75rem 0 .3rem; }
+    .instructions h4:first-child { margin-top: 0; }
+    .instructions ul, .instructions ol { margin: 0; padding-inline-start: 1.25rem; }
+    .instructions li + li { margin-top: .32rem; }
+    .instructions li::marker { color: var(--orange); }
+
+    footer { margin-block-start: 2.65rem; padding-block: 1rem 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+    footer p { margin: 0; }
+
+    @media (max-width: 56rem) {
+      .hero { min-height: 20rem; }
+      .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 42rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero { grid-template-columns: 1fr; min-height: 0; margin-block: 1rem 2rem; }
+      .hero-copy { padding: 1.55rem 1.25rem; }
+      .hero-art { min-height: 10rem; }
+      .hero-art::before { width: 8.5rem; }
+      .plate { width: 7rem; border-width: .34rem; font-size: 3.55rem; }
+    }
+
+    @media (max-width: 32rem) {
+      .recipe-grid { grid-template-columns: 1fr; }
+      .recipe-body { padding-inline: .85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="haut">
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#haut"><span class="brand-icon" aria-hidden="true">🍴</span>Bouchée minute</a>
+      <nav aria-label="Navigation principale"><a href="#recettes">Les 6 recettes</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">À table en<br><em>15 minutes.</em></h1>
+        <p>Six recettes pour étudiants pressés, à moins de 5&nbsp;€ par portion.</p>
+        <a class="action" href="#recettes">Choisir ma recette</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="plate"><span>🍳</span></div></div>
+    </section>
+
+    <section class="recipes" id="recettes" aria-labelledby="recipes-title">
+      <div class="section-heading">
+        <h2 id="recipes-title">Les recettes</h2>
+        <p>Ingrédients et prix pour 1 personne.</p>
+      </div>
+
+      <div class="recipe-grid">
+        <article class="recipe">
+          <div class="recipe-art" aria-hidden="true">🍅</div>
+          <div class="recipe-body">
+            <h3>Pâtes tomate et basilic</h3>
+            <p class="meta"><span><time datetime="PT15M">15 min</time></span><span class="price">≈ 1,50&nbsp;€</span></p>
+            <details>
+              <summary><span class="open-label">Voir</span><span class="close-label">Fermer</span><span class="visually-hidden"> la fiche Pâtes tomate et basilic</span></summary>
+              <div class="instructions">
+                <h4>Ingrédients</h4>
+                <ul>
+                  <li>100 g de pâtes à cuisson rapide (8 minutes maximum)</li>
+                  <li>150 g de coulis de tomate</li>
+                  <li>1 petite gousse d’ail, 1 c. à café d’huile d’olive</li>
+                  <li>Basilic séché, sel et poivre</li>
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  <li>Porte une casserole d’eau salée à ébullition, puis lance la cuisson des pâtes.</li>
+                  <li>Pendant ce temps, fais revenir l’ail haché 30 secondes dans l’huile. Ajoute le coulis, le basilic et le poivre. Laisse mijoter 5 minutes.</li>
+                  <li>Égoutte les pâtes et mélange-les à la sauce.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="recipe">
+          <div class="recipe-art" aria-hidden="true">🥚</div>
+          <div class="recipe-body">
+            <h3>Omelette au fromage</h3>
+            <p class="meta"><span><time datetime="PT10M">10 min</time></span><span class="price">≈ 2,50&nbsp;€</span></p>
+            <details>
+              <summary><span class="open-label">Voir</span><span class="close-label">Fermer</span><span class="visually-hidden"> la fiche Omelette au fromage</span></summary>
+              <div class="instructions">
+                <h4>Ingrédients</h4>
+                <ul>
+                  <li>2 œufs, 30 g d’emmental râpé</li>
+                  <li>2 tranches de pain</li>
+                  <li>1 c. à café d’huile, sel et poivre</li>
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  <li>Bats les œufs avec le sel et le poivre. Fais griller le pain.</li>
+                  <li>Verse les œufs dans une poêle huilée à feu moyen. Parsème de fromage et laisse cuire jusqu’à ce que les œufs soient pris.</li>
+                  <li>Replie l’omelette et sers-la avec le pain grillé.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="recipe">
+          <div class="recipe-art" aria-hidden="true">🍜</div>
+          <div class="recipe-body">
+            <h3>Nouilles aux cacahuètes</h3>
+            <p class="meta"><span><time datetime="PT12M">12 min</time></span><span class="price">≈ 2,50&nbsp;€</span></p>
+            <details>
+              <summary><span class="open-label">Voir</span><span class="close-label">Fermer</span><span class="visually-hidden"> la fiche Nouilles aux cacahuètes</span></summary>
+              <div class="instructions">
+                <h4>Ingrédients</h4>
+                <ul>
+                  <li>80 g de nouilles de blé à cuisson rapide</li>
+                  <li>1 carotte</li>
+                  <li>1 c. à soupe de beurre de cacahuète</li>
+                  <li>1 c. à soupe de sauce soja, 1 c. à café de jus de citron</li>
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  <li>Fais cuire les nouilles selon le paquet. Râpe la carotte pendant la cuisson.</li>
+                  <li>Mélange le beurre de cacahuète, la sauce soja, le citron et 2 c. à soupe d’eau de cuisson.</li>
+                  <li>Égoutte les nouilles, puis mélange-les à la sauce et à la carotte râpée.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="recipe">
+          <div class="recipe-art" aria-hidden="true">🌯</div>
+          <div class="recipe-body">
+            <h3>Wrap aux pois chiches</h3>
+            <p class="meta"><span><time datetime="PT10M">10 min</time></span><span class="price">≈ 2,50&nbsp;€</span></p>
+            <details>
+              <summary><span class="open-label">Voir</span><span class="close-label">Fermer</span><span class="visually-hidden"> la fiche Wrap aux pois chiches</span></summary>
+              <div class="instructions">
+                <h4>Ingrédients</h4>
+                <ul>
+                  <li>1 grande tortilla de blé</li>
+                  <li>120 g de pois chiches en boîte, égouttés</li>
+                  <li>1 petite carotte</li>
+                  <li>2 c. à soupe de yaourt nature, 1 c. à café de jus de citron</li>
+                  <li>Sel et cumin</li>
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  <li>Rince les pois chiches, puis écrase-les grossièrement à la fourchette avec le yaourt, le citron, le sel et le cumin.</li>
+                  <li>Râpe la carotte. Étale la préparation sur la tortilla et ajoute la carotte.</li>
+                  <li>Rabats les côtés et roule la tortilla en serrant.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="recipe">
+          <div class="recipe-art" aria-hidden="true">🥔</div>
+          <div class="recipe-body">
+            <h3>Patate garnie au micro-ondes</h3>
+            <p class="meta"><span><time datetime="PT15M">15 min</time></span><span class="price">≈ 2,00&nbsp;€</span></p>
+            <details>
+              <summary><span class="open-label">Voir</span><span class="close-label">Fermer</span><span class="visually-hidden"> la fiche Patate garnie au micro-ondes</span></summary>
+              <div class="instructions">
+                <h4>Ingrédients</h4>
+                <ul>
+                  <li>1 pomme de terre moyenne (environ 220 g)</li>
+                  <li>2 c. à soupe de yaourt nature ou de fromage blanc</li>
+                  <li>30 g d’emmental râpé</li>
+                  <li>Ciboulette, sel et poivre</li>
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  <li>Lave la pomme de terre et pique-la à la fourchette. Place-la sur une assiette compatible avec le micro-ondes.</li>
+                  <li>Fais cuire 8 minutes à 800 W en la retournant à mi-cuisson. Vérifie que la lame d’un couteau entre facilement, puis ajoute 1 minute à la fois si besoin.</li>
+                  <li>Laisse reposer 1 minute. Fends-la et garnis-la de yaourt, de fromage, de ciboulette, de sel et de poivre.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="recipe">
+          <div class="recipe-art" aria-hidden="true">🍌</div>
+          <div class="recipe-body">
+            <h3>Tartines à la banane</h3>
+            <p class="meta"><span><time datetime="PT7M">7 min</time></span><span class="price">≈ 1,50&nbsp;€</span></p>
+            <details>
+              <summary><span class="open-label">Voir</span><span class="close-label">Fermer</span><span class="visually-hidden"> la fiche Tartines à la banane</span></summary>
+              <div class="instructions">
+                <h4>Ingrédients</h4>
+                <ul>
+                  <li>2 tranches de pain</li>
+                  <li>1 banane</li>
+                  <li>2 c. à soupe de beurre de cacahuète</li>
+                  <li>1 pincée de cannelle</li>
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  <li>Fais griller le pain au grille-pain ou dans une poêle sèche. Coupe la banane en rondelles.</li>
+                  <li>Tartine le beurre de cacahuète sur le pain, ajoute les rondelles et saupoudre de cannelle.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Les prix sont estimés pour les quantités utilisées et varient selon le magasin.</p>
+  </footer>
+</body>
+</html>
